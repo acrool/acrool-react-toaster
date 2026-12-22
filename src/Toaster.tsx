@@ -120,9 +120,8 @@ class Toaster extends React.Component<IToasterProps, IState> {
                 )}
                 containerSelector={this.typeProps.containerSelector}
             >
-                <AnimatePresence
-                    mode="popLayout"
-                >
+                {/* 不用 popLayout: 它會在 document.head 加上 style，放在 shadow root 裡也沒有作用 */}
+                <AnimatePresence>
                     {this.renderItems()}
                 </AnimatePresence>
             </ReactPortal>
